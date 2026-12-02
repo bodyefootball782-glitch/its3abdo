@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABDOX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+:root{--bg:#07070d;--p:#8b5cf6;--c:#22d3ee;--m:#f43f5e;--tx:#ececf6;--mut:#9a9ab4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+body:not(.ready){overflow:hidden;height:100svh}
+a{color:inherit;text-decoration:none}
+
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:float 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:55vmax;height:55vmax;background:var(--p);top:-18%;left:-12%}
+.bg i:nth-child(2){width:50vmax;height:50vmax;background:var(--c);bottom:-22%;right:-12%;animation-delay:-6s}
+.bg i:nth-child(3){width:30vmax;height:30vmax;background:var(--m);top:42%;left:45%;animation-delay:-12s}
+@keyframes float{to{transform:translate(8vw,6vh) scale(1.2)}}
+
+/* Intro */
+#loader{position:fixed;inset:0;z-index:99;background:#050509;display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+#loader.hide{opacity:0;visibility:hidden}
+.logo{display:flex;font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(2.8rem,15vw,6.5rem);letter-spacing:.1em}
+.logo span{opacity:0;transform:translateY(24px) scale(.5);filter:blur(12px);animation:in .7s forwards;background:linear-gradient(135deg,var(--c),var(--p),var(--m));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px #8b5cf6}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+.bar{position:absolute;bottom:36%;width:min(260px,60vw);height:3px;background:#1a1a2a;border-radius:3px;overflow:hidden}
+.bar::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--m));animation:ld 2.6s forwards}
+@keyframes ld{to{width:100%}}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:60px 20px}
+.avatar{position:relative;width:150px;height:150px;margin:0 auto 26px}
+.avatar::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--c),var(--p),var(--m),var(--c));animation:spin 5s linear infinite}
+.avatar img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#12121e;border:5px solid var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(3.2rem,17vw,8rem);letter-spacing:.06em;line-height:1;background:linear-gradient(90deg,var(--c),var(--p),var(--m),var(--c));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 26px #8b5cf666)}
+@keyframes flow{to{background-position:300% 0}}
+.role{margin-top:16px;min-height:1.8em;font-family:"Space Grotesk",sans-serif;font-size:clamp(1.05rem,4.2vw,1.5rem);color:var(--mut)}
+.role b{font-weight:500;color:var(--tx);border-right:2px solid var(--c);padding-right:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:999px;font-weight:600;border:1px solid #ffffff2a;background:#ffffff0d;backdrop-filter:blur(8px);transition:.3s}
+.btn.main{background:linear-gradient(90deg,var(--p),var(--m));border:0}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #8b5cf655}
+
+/* Sections */
+section{max-width:1050px;margin:0 auto;padding:70px 20px}
+h2{font-family:Orbitron,sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);text-align:center;margin-bottom:30px;letter-spacing:.08em}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.gal figure{aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid #ffffff14;background:#12121e;transition:transform .4s,box-shadow .4s}
+.gal figure:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 50px #8b5cf655}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.08)}
+
+.work{display:grid;grid-template-columns:1fr;border-radius:24px;overflow:hidden;border:1px solid #ffffff1c;background:#ffffff08;backdrop-filter:blur(10px)}
+@media(min-width:760px){.work{grid-template-columns:1.1fr 1fr}}
+.work .shot{min-height:220px;background:linear-gradient(135deg,#5865f2,#8b5cf6,#f43f5e);background-size:200% 200%;animation:flow2 6s ease infinite;display:grid;place-items:center;font-size:4rem}
+.work .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.work .info{padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.work h3{font-family:"Space Grotesk",sans-serif;font-size:1.5rem}
+.work p{color:var(--mut)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:.8rem;padding:4px 12px;border-radius:999px;border:1px solid #22d3ee55;color:var(--c)}
+.work .btn{align-self:flex-start}
+@keyframes flow2{50%{background-position:100% 50%}}
+
+/* CV */
+.cv{max-width:720px;margin:auto;padding:34px 28px;border-radius:24px;border:1px solid #ffffff1c;background:#ffffff08;backdrop-filter:blur(10px);font-family:"Space Grotesk",sans-serif}
+.cv h3{font-size:1.9rem;font-weight:700}
+.cv .sub{color:var(--mut);margin-bottom:22px}
+.cv h4{font-size:1.05rem;color:var(--c);margin:22px 0 10px;font-weight:500}
+.cv ul{list-style:none;display:grid;gap:10px}
+.cv li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:#ffffff08;font-family:Inter,sans-serif;font-weight:500}
+.cv li i{width:22px;text-align:center;color:var(--p)}
+.cv li.t{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.04em;transition:.3s}
+.cv li.t i{color:#fbbf24}
+.cv li.t:hover{background:#ffffff14;transform:translateX(6px)}
+
+/* Socials */
+.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.s{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 10px;border-radius:22px;color:#fff;font-weight:600;background:var(--g);background-size:220% 220%;animation:flow2 5s ease infinite;transition:transform .3s,box-shadow .3s}
+.s i{font-size:2.4rem;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18) rotate(-6deg)}}
+.s::after{content:"";position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .7s}
+.s:hover{transform:translateY(-8px) scale(1.05);box-shadow:0 18px 44px var(--sh)}
+.s:hover::after{left:140%}
+
+footer{text-align:center;padding:40px 20px 60px;color:var(--mut);font-size:.9rem}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="logo"></div><div class="bar"></div></div>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<header class="hero">
+  <div>
+    <div class="avatar"><img id="av" alt="ABDOX"></div>
+    <h1 class="name"></h1>
+    <p class="role"><b></b></p>
+    <div class="cta">
+      <a class="btn main" href="#work">Latest work</a>
+      <a class="btn" href="#social">Follow me</a>
+    </div>
+  </div>
+</header>
+
+<section id="photos"><h2 class="rv">Me</h2><div class="gal"></div></section>
+<section id="work"><h2 class="rv">Latest work</h2><div class="work rv"></div></section>
+<section id="cv"><h2 class="rv">CV</h2><div class="cv rv"></div></section>
+<section id="social"><h2 class="rv">Follow me</h2><div class="soc"></div></section>
+<footer>© <span id="yr"></span> <span class="fn"></span></footer>
+
+<script src="config.js"></script>
+<script>
+const S=window.SITE,$=q=>document.querySelector(q);
+
+/* Intro: logo builds letter by letter, then the site opens */
+[...S.name].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=(i*.2+.2)+'s';$('.logo').appendChild(s)});
+setTimeout(()=>{$('#loader').classList.add('hide');document.body.classList.add('ready')},3000);
+
+$('.name').textContent=S.name;$('.fn').textContent=S.name;$('#yr').textContent=new Date().getFullYear();
+$('#av').src='images/'+S.avatar;$('#av').onerror=function(){this.style.opacity=0};
+
+/* Typing roles */
+let ri=0,ci=0,del=false;const rt=$('.role b');
+(function t(){const w=S.roles[ri];ci+=del?-1:1;rt.textContent=w.slice(0,ci);let d=del?40:90;
+if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;ri=(ri+1)%S.roles.length;d=300}setTimeout(t,d)})();
+
+/* Gallery */
+S.photos.forEach(p=>{const f=document.createElement('figure');f.className='rv';
+f.innerHTML=`<img src="images/${p}" alt="${S.name}" loading="lazy">`;
+f.querySelector('img').onerror=()=>{f.remove();if(!$('.gal figure'))$('#photos').remove()};$('.gal').appendChild(f)});
+
+/* Latest work */
+const w=S.work;
+$('.work').innerHTML=`<div class="shot"><img src="images/${w.image}" alt="${w.title}" onerror="this.remove();this.parentNode.textContent='🤖'"></div>
+<div class="info"><h3>${w.title}</h3><p>${w.desc}</p><div class="tags">${w.tags.map(x=>`<span>${x}</span>`).join('')}</div>
+<a class="btn main" href="${w.link}" target="_blank" rel="noopener">${w.button}</a></div>`;
+
+/* CV */
+$('.cv').innerHTML=`<h3>${S.name}</h3><p class="sub">${S.roles[0]}</p>
+<h4>What I do</h4><ul>${S.skills.map(k=>`<li><i class="fa-solid ${k[0]}"></i>${k[1]}</li>`).join('')}</ul>
+<h4>Titles</h4><ul>${S.titles.map(x=>{const l=x.link==='discord'?S.socials.discord:x.link;
+const inner=`<i class="fa-solid fa-crown"></i>${x.t}`;return l?`<li class="t"><a href="${l}" target="_blank" rel="noopener" style="display:flex;gap:14px;align-items:center;width:100%">${inner}</a></li>`:`<li class="t">${inner}</li>`}).join('')}</ul>`;
+
+/* Socials */
+const SOC={
+ instagram:['Instagram','fa-instagram','linear-gradient(45deg,#f09433,#dc2743,#bc1888)','#dc274388'],
+ tiktok:['TikTok','fa-tiktok','linear-gradient(135deg,#00c9c3,#1a1a1a 50%,#ff0050)','#ff005077'],
+ whatsapp:['WhatsApp Channel','fa-whatsapp','linear-gradient(135deg,#25d366,#0e7a6b)','#25d36688'],
+ youtube:['YouTube','fa-youtube','linear-gradient(135deg,#ff2d2d,#a30000)','#ff2d2d88'],
+ discord:['Discord Server','fa-discord','linear-gradient(135deg,#5865f2,#8b5cf6,#4752c4)','#5865f299']};
+Object.keys(SOC).forEach(k=>{const [n,ic,g,sh]=SOC[k];const a=document.createElement('a');a.className='s rv';a.href=S.socials[k];a.target='_blank';a.rel='noopener';
+a.style.cssText=`--g:${g};--sh:${sh}`;a.innerHTML=`<i class="fa-brands ${ic}"></i>${n}`;$('.soc').appendChild(a)});
+
+/* Reveal on scroll */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
